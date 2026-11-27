@@ -1,3 +1,7 @@
+## Introduction
+
+Please refer to our proposal for GenScale's introduction: [Link](https://drive.google.com/file/d/1LmOpCKv09ZGKlkG6VNleWBZ792nIuVOf/view?usp=sharing)
+
 ## GenScale -- v0
 
 1. Setup GenScale by following instructions in SETUP.md. 
@@ -18,17 +22,17 @@ We provide the following deliverables:
 
 #### 1. Source Code
 
-This repository contains all the code needed for setting up GenScale: [Link](https://github.com/martinluttap/genscale-staging)
+This repository contains all the code needed for setting up GenScale: [Link](https://github.com/martinluttap/sor24-genscale)
 
 #### 2. How to Setup
 
-Please check the following file: [Link](https://github.com/martinluttap/genscale-staging/blob/main/SETUP.md)
+Please check the following file: [Link](https://github.com/martinluttap/sor24-genscale/blob/main/SETUP.md)
 
 #### 3. Dataset
 
-As mentioned in [SETUP.md](https://github.com/martinluttap/genscale-staging/blob/main/SETUP.md), we provide two mirrors for sample dataset, i.e. Chameleon Object Store and Google Drive. 
+As mentioned in [SETUP.md](https://github.com/martinluttap/sor24-genscale/blob/main/SETUP.md), we provide two mirrors for sample dataset, i.e. Chameleon Object Store and Google Drive. 
 
-The Goole Drive folder is publicly available here: [Link](https://drive.google.com/drive/folders/1STklmGT5RkU_b3_eJo3G-W8lFLL_dLNZ?usp=sharing)
+The Google Drive folder is publicly available here: [Link](https://drive.google.com/drive/folders/1STklmGT5RkU_b3_eJo3G-W8lFLL_dLNZ?usp=sharing)
 
 #### 4. Container Images
 
@@ -49,4 +53,4 @@ All containers are merely a repackaging of publicly available tools / applicatio
 #### 5. Sample Performance Data
 
 Data can be found in folder `metrics/`.
-An example notebook analyzing the CPU utilization can be found here: [Link](https://github.com/martinluttap/genscale-staging/blob/main/metrics/genscale-sor24-dnaseq.ipynb) 
+An example notebook analyzing the CPU utilization can be found here: [Link](https://github.com/martinluttap/sor24-genscale/blob/main/metrics/genscale-sor24-dnaseq.ipynb) 
