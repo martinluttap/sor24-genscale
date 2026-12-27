@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: hardware-detector
+  namespace: default
+  labels:
+    app: hardware-detector
+spec:
+  selector:
+    matchLabels:
+      app: hardware-detector
+  template:
+    metadata:
+      labels:
+        app: hardware-detector
+    spec:
+      serviceAccountName: hardware-detector
+      hostPID: true
+      hostNetwork: true
+      containers:
+      - name: hardware-detector
+        image: alpine:3.18  # Replace with your built image
+        env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        volumeMounts:
+        - name: proc
+          mountPath: /host/proc
+          readOnly: true
+        - name: sys
+          mountPath: /host/sys
+          readOnly: true
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        command: ["/bin/sh"]
+        args:
+        - -c
+        - |
+          # Install kubectl
+          apk add --no-cache curl bash coreutils
+          curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+          chmod +x kubectl && mv kubectl /usr/local/bin/
+          
+          # Hardware detection script inline (for quick testing)
+          cat > /detect-hardware.sh << 'EOF'
+          #!/bin/bash
+          set -e
+          echo "Starting hardware detection..."
+          CPU_MODEL=$(grep "model name" /host/proc/cpuinfo | head -1 | cut -d: -f2 | sed 's/^ *//' | sed 's/ \+/ /g' | sed 's/ CPU @ .*GHz//')
+          MEMORY_TOTAL=$(grep MemTotal /host/proc/meminfo | awk '{print int($2/1024)"MiB"}')
+          CORES=$(nproc)
+          IDSTRING="CPU:${CPU_MODEL},Memory:${MEMORY_TOTAL},Cores:${CORES}"
+          echo "Detected hardware: $IDSTRING"
+          NODE_NAME=${NODE_NAME:-$(hostname)}
+          echo "Node name: $NODE_NAME"
+          echo "Updating node annotation..."
+          kubectl annotate node "$NODE_NAME" "genscale.io/hardware-id=$IDSTRING" --overwrite
+          echo "Successfully updated node $NODE_NAME with hardware ID annotation"
+          EOF
+          chmod +x /detect-hardware.sh
+          
+          # Run detection and then sleep
+          /detect-hardware.sh
+          echo "Initial detection complete, sleeping..."
+          sleep 3600
+      volumes:
+      - name: proc
+        hostPath:
+          path: /proc
+      - name: sys
+        hostPath:
+          path: /sys
+      tolerations:
+      # Allow running on all nodes including master
+      - operator: Exists
