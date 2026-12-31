@@ -41,8 +41,8 @@ apt-get install -y apt-transport-https ca-certificates curl
 # # Create the keyrings directory if it doesn't exist
 sudo mkdir -p -m 755 /etc/apt/keyrings
 
-# # Download the key for v1.28 (which has a valid key) but we'll still use v1.26 repo
-curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.28/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+# # Download the key for v1.38 (which has a valid key) but we'll still use v1.26 repo
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.38/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
 # # Add the repository for v1.26 using the newer key
 echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.26/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
